@@ -12,7 +12,7 @@ private:
   juce::ImageComponent logo;
   juce::ToggleButton waveformToggle{"Triangle"};
 
-  juce::Slider rateSlider;
+  RateSlider rateSlider;
   juce::SliderParameterAttachment rateAttachment;
   LfoVisualizer lfoVisualizer;
 
