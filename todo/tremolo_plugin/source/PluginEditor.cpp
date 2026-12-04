@@ -1,6 +1,7 @@
 namespace tremolo {
 PluginEditor::PluginEditor(PluginProcessor& p) : AudioProcessorEditor(&p),
-    rateAttachment{p.getParameterRefs().rate, rateSlider} {;
+    rateAttachment{p.getParameterRefs().rate, rateSlider},
+    bypassAttachment{p.getParameterRefs().bypassed, bypassButton}{;
     background.setImage(juce::ImageCache::getFromMemory(
       assets::Background_png, assets::Background_pngSize));
 
@@ -18,7 +19,11 @@ PluginEditor::PluginEditor(PluginProcessor& p) : AudioProcessorEditor(&p),
 
     rateSlider.setTextValueSuffix(" Hz");
     addAndMakeVisible(rateSlider);
-
+    bypassButton.onClick = [this]() {
+        bypassButton.setButtonText(bypassButton.getToggleState() ? "Bypassed" : "OFF");
+    };
+    bypassButton.onClick();
+    addAndMakeVisible(bypassButton);
     waveformToggle.onClick = [this]()
     {
         if (waveformToggle.getToggleState())
@@ -54,5 +59,12 @@ PluginEditor::PluginEditor(PluginProcessor& p) : AudioProcessorEditor(&p),
     rateSliderBounds.removeFromTop(40);
     rateSliderBounds.removeFromBottom(150);
     rateSlider.setBounds(rateSliderBounds);
+
+    auto buttonBounds = bounds;
+    buttonBounds.removeFromTop(66);
+    buttonBounds.removeFromRight(16);
+    buttonBounds.removeFromBottom(176);
+    buttonBounds.removeFromLeft(392);
+    bypassButton.setBounds(buttonBounds);
     }
 }  // namespace tremolo

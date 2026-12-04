@@ -14,6 +14,8 @@ private:
 
   RateSlider rateSlider;
   juce::SliderParameterAttachment rateAttachment;
+  juce::ToggleButton bypassButton{"Bypass"};
+  juce::ButtonParameterAttachment bypassAttachment;
   LfoVisualizer lfoVisualizer;
 
   JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(PluginEditor)

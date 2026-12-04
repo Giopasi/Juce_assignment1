@@ -4,25 +4,36 @@ namespace tremolo {
     class RateSlider : public juce::Slider {
     public:
         void paint(juce::Graphics& g) override {
-            auto sliderPos = (float) valueToProportionOfLength(getValue());
-            jassert(sliderPos >= 0 && sliderPos <= 1.0f);
+            auto bounds = getLocalBounds().toFloat().reduced(4.0f);
 
-            const auto rotaryParams = getRotaryParameters();
-            const auto rotaryStartAngle = rotaryParams.startAngleRadians;
-            const auto rotaryEndAngle = rotaryParams.endAngleRadians;
+            auto rotaryParams = getRotaryParameters();
 
-            auto toAngle = rotaryStartAngle + sliderPos * (rotaryEndAngle - rotaryStartAngle);
+            auto startAngle = rotaryParams.startAngleRadians;
+            auto endAngle = rotaryParams.endAngleRadians;
 
+            auto sliderPos = (float)valueToProportionOfLength(getValue());
 
-            if (isEnabled())
-            {
-                juce::Path valueArc;
-                valueArc.addPieSegment(getLocalBounds().toFloat(), rotaryStartAngle, toAngle, 0);
+            auto currentAngle = startAngle
+                              + sliderPos * (endAngle - startAngle);
 
+            juce::Path arc;
 
-                g.setColour (juce::Colours::orange);
-                g.fillPath (valueArc);
-            }
+            arc.addArc(
+                bounds.getX(),
+                bounds.getY(),
+                bounds.getWidth(),
+                bounds.getHeight(),
+                startAngle,
+                currentAngle,
+                true
+            );
+
+            g.setColour(juce::Colours::orange);
+
+            g.strokePath(
+                arc,
+                juce::PathStrokeType(4.0f)
+            );
         }
     };
 }
