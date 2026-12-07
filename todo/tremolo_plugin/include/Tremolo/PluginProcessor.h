@@ -46,7 +46,7 @@ public:
   }
 
 private:
-  // TODO: add parameters
+  //Add parameters
   Parameters parameters{*this};
 
   BypassTransitionSmoother bypassTransitionSmoother;
