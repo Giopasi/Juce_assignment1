@@ -33,6 +33,7 @@ namespace tremolo {
 
         // Testo
         g.setColour(text);
+        g.setFont(juce::FontOptions{}.withName("Arial Black"));
         g.drawText(button.getButtonText(), bounds.toNearestInt(),
                    juce::Justification::centred, false);
     }

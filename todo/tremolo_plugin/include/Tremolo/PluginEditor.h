@@ -12,13 +12,15 @@ private:
   juce::ImageComponent background;
   juce::ImageComponent logo;
 
+  juce::Label waveformLabel{"waveform laberl", "WAVEFORM"};
   juce::ComboBox waveformComboBox;
   juce::ComboBoxParameterAttachment waveformAttachment;
-  //juce::ToggleButton waveformToggle{"Triangle"};
 
+  juce::Label rateLabel{"rate label", "RATE"};
   juce::Slider rateSlider;
   juce::SliderParameterAttachment rateAttachment;
 
+  juce::Label bypassLabel{"bypass label", "BYPASS"};
   juce::ToggleButton bypassButton{"Bypass"};
   juce::ButtonParameterAttachment bypassAttachment;
 

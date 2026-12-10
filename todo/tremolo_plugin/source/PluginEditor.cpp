@@ -12,11 +12,16 @@ PluginEditor::PluginEditor(PluginProcessor& p) : AudioProcessorEditor(&p),
 
     addAndMakeVisible(background);
     addAndMakeVisible(logo);
+
+    addAndMakeVisible(waveformLabel);
     waveformComboBox.addItemList(p.getParameterRefs().waveform.choices, 1);
     waveformAttachment.sendInitialUpdate();
     addAndMakeVisible(waveformComboBox);
 
-    //addAndMakeVisible(waveformToggle);
+    rateLabel.setInterceptsMouseClicks(false, false);
+    addAndMakeVisible(rateLabel);
+    rateLabel.setFont(juce::Font(juce::FontOptions(14.0f)));
+
     addAndMakeVisible(lfoVisualizer);
     setLookAndFeel(&lookAndFeel);
     rateSlider.setSliderStyle(juce::Slider::SliderStyle::Rotary);
@@ -25,11 +30,15 @@ PluginEditor::PluginEditor(PluginProcessor& p) : AudioProcessorEditor(&p),
 
     rateSlider.setTextValueSuffix(" Hz");
     addAndMakeVisible(rateSlider);
+
+    bypassLabel.setInterceptsMouseClicks(false, false);
     bypassButton.onClick = [this]() {
         bypassButton.setButtonText(bypassButton.getToggleState() ? "Bypassed" : "OFF");
     };
     bypassButton.onClick();
     addAndMakeVisible(bypassButton);
+    addAndMakeVisible(bypassLabel);
+    bypassLabel.setFont(juce::Font(juce::FontOptions(14.0f)));
 
     waveformComboBox.onChange = [this]() {
         lfoVisualizer.setLfoWaveform(
@@ -57,9 +66,6 @@ PluginEditor::PluginEditor(PluginProcessor& p) : AudioProcessorEditor(&p),
 
     logo.setBounds({margin, 16, logoWidth, logoHeight});
 
-    lfoVisualizer.setBounds({18, 149, 504, 92});
-
-    //waveformToggle.setBounds(0, 110, 100, 25);
     // speculare al bypassButton: stesso y e altezza, ma a sinistra
     waveformComboBox.setBounds(16, 66, 132, 28);
 
@@ -69,6 +75,8 @@ PluginEditor::PluginEditor(PluginProcessor& p) : AudioProcessorEditor(&p),
     rateSliderBounds.removeFromTop(40);
     rateSliderBounds.removeFromBottom(150);
     rateSlider.setBounds(rateSliderBounds);
+    rateLabel.setJustificationType(juce::Justification::centred);
+    rateLabel.setBounds(rateSliderBounds);
 
     auto buttonBounds = bounds;
     buttonBounds.removeFromTop(66);
@@ -76,6 +84,20 @@ PluginEditor::PluginEditor(PluginProcessor& p) : AudioProcessorEditor(&p),
     buttonBounds.removeFromBottom(176);
     buttonBounds.removeFromLeft(392);
     bypassButton.setBounds(buttonBounds);
-    
+    const auto bypassLabelBounds =
+        buttonBounds.translated(0, -buttonBounds.getHeight());
+    bypassLabel.setBounds(bypassLabelBounds);   // <-- era buttonBounds
+
+    auto waveformComboBoxBounds = bounds;
+    waveformComboBoxBounds.removeFromTop(66);
+    waveformComboBoxBounds.removeFromRight(392);
+    waveformComboBoxBounds.removeFromBottom(176);
+    waveformComboBoxBounds.removeFromLeft(16);
+    waveformComboBox.setBounds(waveformComboBoxBounds);
+
+    const auto waveformLabelBounds =
+        waveformComboBoxBounds.translated(0, -waveformComboBoxBounds.getHeight());
+    waveformLabel.setBounds(waveformLabelBounds);
+    lfoVisualizer.setBounds({18, 149, 504, 92});
     }
 }  // namespace tremolo
