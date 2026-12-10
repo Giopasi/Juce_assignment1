@@ -14,13 +14,13 @@ PluginEditor::PluginEditor(PluginProcessor& p) : AudioProcessorEditor(&p),
     addAndMakeVisible(logo);
 
     addAndMakeVisible(waveformLabel);
+    waveformLabel.setFont(juce::Font(juce::FontOptions(12.0f)));
     waveformComboBox.addItemList(p.getParameterRefs().waveform.choices, 1);
     waveformAttachment.sendInitialUpdate();
     addAndMakeVisible(waveformComboBox);
 
     rateLabel.setInterceptsMouseClicks(false, false);
-    addAndMakeVisible(rateLabel);
-    rateLabel.setFont(juce::Font(juce::FontOptions(14.0f)));
+    rateLabel.setFont(juce::Font(juce::FontOptions(16.0f)));
 
     addAndMakeVisible(lfoVisualizer);
     setLookAndFeel(&lookAndFeel);
@@ -30,6 +30,7 @@ PluginEditor::PluginEditor(PluginProcessor& p) : AudioProcessorEditor(&p),
 
     rateSlider.setTextValueSuffix(" Hz");
     addAndMakeVisible(rateSlider);
+    addAndMakeVisible(rateLabel);
 
     bypassLabel.setInterceptsMouseClicks(false, false);
     bypassButton.onClick = [this]() {
@@ -38,7 +39,7 @@ PluginEditor::PluginEditor(PluginProcessor& p) : AudioProcessorEditor(&p),
     bypassButton.onClick();
     addAndMakeVisible(bypassButton);
     addAndMakeVisible(bypassLabel);
-    bypassLabel.setFont(juce::Font(juce::FontOptions(14.0f)));
+    bypassLabel.setFont(juce::Font(juce::FontOptions(12.0f)));
 
     waveformComboBox.onChange = [this]() {
         lfoVisualizer.setLfoWaveform(
