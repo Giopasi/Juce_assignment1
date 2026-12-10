@@ -1,4 +1,17 @@
 namespace tremolo {
+    juce::Colour CustomLookAndFeel::getColor(Colors colorName) {
+        static const std::array colors {
+            juce::Colour{0xFFDDECFF},
+        };
+        return colors.at(juce::toUnderlyingType(colorName));
+    }
+
+    CustomLookAndFeel::CustomLookAndFeel() {
+        setColour(juce::PopupMenu::backgroundColourId, juce::Colour{0xFF153245});
+        setColour(juce::PopupMenu::textColourId, getColor(Colors::paleBlue));
+        setColour(juce::ComboBox::textColourId, getColor(Colors::paleBlue));
+        setColour(juce::Label::textColourId, juce::Colour{0xFF6EA0C7});
+    }
 
     void CustomLookAndFeel::drawToggleButton(juce::Graphics& g,
                                              juce::ToggleButton& button,

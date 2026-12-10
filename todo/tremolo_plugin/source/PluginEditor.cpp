@@ -30,6 +30,8 @@ PluginEditor::PluginEditor(PluginProcessor& p) : AudioProcessorEditor(&p),
 
     rateSlider.setTextValueSuffix(" Hz");
     addAndMakeVisible(rateSlider);
+    rateLabel.setColour(juce::Label::textColourId, CustomLookAndFeel::getColor(
+        CustomLookAndFeel::Colors::paleBlue));
     addAndMakeVisible(rateLabel);
 
     bypassLabel.setInterceptsMouseClicks(false, false);
