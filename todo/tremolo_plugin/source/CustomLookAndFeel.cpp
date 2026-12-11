@@ -1,4 +1,38 @@
 namespace tremolo {
+    namespace {
+        constexpr auto buttonInsetWidth = 2.f;
+
+        void drawGradientButton(juce::Graphics& g,
+                                const juce::Rectangle<float>& bounds,
+                                const juce::ColourGradient& gradient) {
+            g.setGradientFill(gradient);
+            g.fillRoundedRectangle(bounds, 4.f);
+        }
+
+        void drawBlueGradientButton(juce::Graphics& g,
+                                    const juce::Rectangle<float>& bounds) {
+            auto buttonGradient = juce::ColourGradient::vertical(
+                juce::Colour{0xFF4A7090}, juce::Colour{0xFF324258}, bounds);
+            buttonGradient.addColour(0.73, juce::Colour{0xFF315160});
+            drawGradientButton(g, bounds, buttonGradient);
+        }
+
+        void drawOrangeGradientButton(juce::Graphics& g,
+                                      const juce::Rectangle<float>& bounds) {
+            const auto buttonGradient = juce::ColourGradient::vertical(
+                juce::Colour{0xFFFF901A}, juce::Colour{0xFFFFC300}, bounds);
+            drawGradientButton(g, bounds, buttonGradient);
+        }
+
+        void drawButtonInset(juce::Graphics& g, const juce::Rectangle<float>& bounds) {
+            auto insetGradient = juce::ColourGradient::vertical(
+                juce::Colour{0xFF22232C}, juce::Colour{0xFF263235}, bounds);
+            insetGradient.addColour(0.35, juce::Colour{0xFF303538});
+            g.setGradientFill(insetGradient);
+            g.fillRoundedRectangle(bounds, 6.f);
+        }
+    }
+
     juce::Colour CustomLookAndFeel::getColor(Colors colorName) {
         static const std::array colors {
             juce::Colour{0xFFDDECFF},
@@ -13,43 +47,31 @@ namespace tremolo {
         setColour(juce::Label::textColourId, juce::Colour{0xFF6EA0C7});
     }
 
+
     void CustomLookAndFeel::drawToggleButton(juce::Graphics& g,
                                              juce::ToggleButton& button,
                                              bool shouldDrawButtonAsHighlighted,
                                              bool shouldDrawButtonAsDown) {
-        const auto bounds = button.getLocalBounds().toFloat().reduced(2.f);
-        const bool bypassed = button.getToggleState();   // true = bypass attivo
+        juce::ignoreUnused(shouldDrawButtonAsDown, shouldDrawButtonAsHighlighted);
 
-        // Colori: bordo del gradiente, centro del gradiente, testo
-        juce::Colour outer = bypassed ? juce::Colour{0xFFFF8C1A}   // arancione
-        : juce::Colour{0xFF2F6FB5};  // blu
-        juce::Colour inner = bypassed ? juce::Colour{0xFF000000}   // nero
-        : juce::Colour{0xFFFFFFFF};  // bianco
-        juce::Colour text  = bypassed ? juce::Colour{0xFFFFB347}
-        : juce::Colour{0xFF1B2B3A};
+        const auto bounds = button.getLocalBounds().toFloat();
 
-        // Feedback su hover / click
-        if (shouldDrawButtonAsDown)             { outer = outer.darker(0.3f); inner = inner.darker(0.2f); }
-        else if (shouldDrawButtonAsHighlighted) { outer = outer.brighter(0.15f); }
+        drawButtonInset(g, bounds);
+        const auto buttonBounds = bounds.reduced(buttonInsetWidth);
 
-        // Gradiente radiale: dal centro (inner) agli angoli (outer)
-        juce::ColourGradient gradient(inner, bounds.getCentre(),
-                                      outer, bounds.getTopLeft(),
-                                      true);                        // true = radiale
-        gradient.addColour(0.25, inner);  // mantiene il centro "pieno" prima di sfumare
-        g.setGradientFill(gradient);
-        g.fillRoundedRectangle(bounds, 4.f);
+        if (!button.getToggleState()) {
+            drawBlueGradientButton(g, buttonBounds);
+            g.setColour(getColor(Colors::paleBlue));
+            g.setFont(juce::Font(juce::FontOptions(16.0f)));
+        } else {
+            drawOrangeGradientButton(g, buttonBounds);
 
-        // Bordo
-        g.setColour(outer.darker(0.5f));
-        g.drawRoundedRectangle(bounds, 4.f, 1.5f);
-
-        // Testo
-        g.setColour(text);
-        g.setFont(juce::FontOptions{}.withName("Arial Black"));
-        g.drawText(button.getButtonText(), bounds.toNearestInt(),
-                   juce::Justification::centred, false);
-
+            const juce::Colour textColour{0xFF501A0B};
+            g.setColour(textColour);
+            g.setFont(juce::Font(juce::FontOptions(16.0f)));
+        }
+        g.drawText(button.getButtonText(), bounds, juce::Justification::centred,
+                   false);
     }
 
     void CustomLookAndFeel::drawRotarySlider(juce::Graphics& g,
@@ -117,5 +139,32 @@ namespace tremolo {
   g.setOpacity(0.1f);
   g.drawEllipse(knobTopBounds, 1.f);
 }
+
+    void CustomLookAndFeel::drawComboBox(juce::Graphics& g,
+                                         int width,
+                                         int height,
+                                         bool /* isButtonDown */,
+                                         int /* buttonX */,
+                                         int /* buttonY */,
+                                         int /* buttonW */,
+                                         int /* buttonH */,
+                                         juce::ComboBox&) {
+        const auto boxBounds = juce::Rectangle{0, 0, width, height}.toFloat();
+
+        drawButtonInset(g, boxBounds);
+
+        const auto buttonBounds = boxBounds.reduced(buttonInsetWidth);
+        drawBlueGradientButton(g, buttonBounds);
+
+        auto arrowBounds = boxBounds.reduced(10.f, 11.f);
+        arrowBounds.removeFromLeft(104);
+        juce::Path arrow;
+        arrow.startNewSubPath(arrowBounds.getTopLeft());
+        arrow.lineTo(arrowBounds.getCentreX(), arrowBounds.getBottom());
+        arrow.lineTo(arrowBounds.getTopRight());
+
+        g.setColour(getColor(Colors::paleBlue));
+        g.fillPath(arrow);
+    }
 
 } // namespace tremolo // namespace tremolo

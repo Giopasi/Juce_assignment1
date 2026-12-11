@@ -44,14 +44,13 @@ public:
   Parameters& getParameterRefs() noexcept{
     return parameters;
   }
+  std::atomic<float> lfoPhaseForUI { 0.0f };   // 0..1
 
 private:
   //Add parameters
   Parameters parameters{*this};
-
-  BypassTransitionSmoother bypassTransitionSmoother;
-
   Tremolo tremolo;
+  BypassTransitionSmoother bypassTransitionSmoother;
 
   JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(PluginProcessor)
 };
